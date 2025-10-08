@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nissan Magnite – The Bold Urban SUV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --accent: #E60023;
+            --card: #1A1A1A;
+            --muted: #A0A0A0;
+            --white: #FFFFFF;
+            --radius: 16px;
+            --maxw: 1400px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background: var(--bg);
+            color: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Black Bar Header */
+        .top-header-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: var(--bg);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 200;
+        }
+
+        .top-header-bar img {
+            height: 40px;
+            object-fit: contain;
+        }
+        
+        /* Chatbot button style for the header */
+        .header-chat-button {
+            position: absolute;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            background: #1A1A1A;
+            padding: 8px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            gap: 10px;
+        }
+
+        .header-chat-button:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            transform: translateY(-2px);
+            border-color: rgba(230, 0, 35, 0.6);
+        }
+
+        .header-chat-button .chat-label {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--white);
+            white-space: nowrap;
+        }
+
+        .header-chat-button .expand-btn {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(230, 0, 35, 0.3);
+            text-transform: uppercase;
+        }
+
+        .header-chat-button .expand-btn:hover {
+            background: linear-gradient(90deg, #E60023, #B00018);
+            transform: scale(1.05);
+        }
+
+        /* Full-screen dynamic banner */
+        .full-banner-wrap {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            /* Added padding-top to account for the fixed header */
+            padding-top: 80px; 
+        }
+
+        .full-banner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, transform;
+        }
+
+        .full-banner.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .full-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .banner-content {
+            position: absolute;
+            z-index: 10;
+            text-align: center;
+            color: var(--white);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+            padding: 20px;
+        }
+
+        .banner-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            margin: 0 0 10px;
+            line-height: 1.1;
+        }
+
+        .banner-subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* General layout */
+        .wrap {
+            max-width: var(--maxw);
+            margin: 30px auto;
+            padding: 24px;
+        }
+
+        /* Old header, now removed */
+        /* .header {
+            display: none;
+        } */
+
+        /* Hero section styling */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 50px;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, var(--card), #222);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .headline {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            margin: 0 0 12px;
+            line-height: 1.1;
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: background 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: linear-gradient(90deg, #E60023, #B00018);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 0, 35, 0.4);
+        }
+
+        .btn.alt {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--white);
+            transition: border-color 0.4s ease, background 0.4s ease, transform 0.2s ease;
+        }
+
+        .btn.alt:hover {
+            border-color: rgba(230, 0, 35, 0.6);
+            background: rgba(230, 0, 35, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .price-details {
+            margin-top: 28px;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .price-item h4 {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0 0 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-item p {
+            font-weight: 700;
+            font-size: 22px;
+            margin: 0;
+        }
+
+        /* Features strip */
+        .features {
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .feature h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+
+        .feature p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Gallery */
+        .gallery-heading {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .card img {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+            object-fit: cover;
+            height: 200px;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card h5 {
+            margin: 16px 0 8px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Test drive section */
+        #book {
+            margin-top: 60px;
+        }
+
+        .book-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: var(--radius);
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .book-card .left {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .book-card h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 0 12px;
+        }
+
+        .book-card p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .book-card .form-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .book-card input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            min-width: 220px;
+            flex: 1;
+            transition: border-color 0.3s ease;
+        }
+
+        .book-card input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .book-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding: 30px 18px;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        footer p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 13px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 980px) {
+            .wrap {
+                padding: 16px;
+            }
+
+            .hero-card {
+                padding: 30px;
+            }
+
+            .features {
+                flex-direction: column;
+            }
+
+            .feature {
+                min-width: 100%;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .book-card img {
+                width: 100%;
+                height: auto;
+            }
+            
+            .header-chat-button {
+                position: static;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .headline {
+                font-size: 2rem;
+            }
+
+            .hero-card {
+                padding: 24px;
+            }
+        }
+
+        /* Hide the default Watson Assistant floating button */
+        body > div[aria-label="Watson Assistant chat button"] {
+            display: none !important;
+        }
+
+        /* Remove old chat button style */
+        .custom-chat-container {
+            display: none !important;
+        }
+
+        /* Updated chat window position to avoid overlap with new fixed header */
+        .WAC--active {
+            bottom: 20px !important;
+            top: unset !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-header-bar">
+        <img src="images/Nissan Alpha.png" alt="Nissan Magnite Logo">
+        <div class="header-chat-button" onclick="toggleChat()">
+            <span class="chat-label">NIA: Ask Me Anything About Nissan Magnite.</span>
+            <button class="expand-btn" id="chatButton">EXPAND</button>
+        </div>
+    </div>
+    
+    <div style="height: 80px;"></div>
+
+    <div class="full-banner-wrap">
+        <div class="full-banner" id="banner1">
+            <img src="images/11111.jpg" alt="Close-up of Nissan Magnite headlight" />
+        </div>
+        <div class="full-banner" id="banner2">
+            <img src="images/22222.jpg" alt="Red Nissan Magnite side view" />
+        </div>
+        <div class="full-banner" id="banner3">
+            <img src="images/33333.jpg" alt="Front view of the Nissan Magnite" />
+        </div>
+        <div class="full-banner" id="banner4">
+            <img src="images/44444.jpg" alt="Back view of the Nissan Magnite" />
+        </div>
+        <div class="banner-content">
+            <img src="images/Magnite Alpha.png" alt="Nissan Magnite Logo" style="width: 250px; margin-bottom: 20px;" />
+        </div>
+    </div>
+
+    <div class="wrap">
+        <section class="hero" id="explore">
+            <div class="hero-card">
+                <div class="headline">The All New Nissan Magnite</div>
+                <div class="sub">Reimagined for the bold. A compact SUV engineered with cutting-edge technology and a premium aesthetic that demands attention.</div>
+
+                <div class="cta-row">
+                    <button class="btn" onclick="location.href='#features'">Discover Key Features</button>
+                    <button class="btn alt" onclick="location.href='#book'">Schedule Your Drive</button>
+                </div>
+
+                <div class="price-details">
+                    <div class="price-item">
+                        <h4>Starting at</h4>
+                        <p>₹ 6.00 Lakh*</p>
+                    </div>
+                    <div class="price-item">
+                        <h4>Engine Options</h4>
+                        <p>Petrol & Turbo</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="feature">
+                <h4>Iconic Design</h4>
+                <p>Sculpted lines and a powerful grille define a truly unique and commanding presence on the road.</p>
+            </div>
+            <div class="feature">
+                <h4>Intelligent Technology</h4>
+                <p>An intuitive 8-inch touchscreen and smart connectivity keep you in complete control.</p>
+            </div>
+            <div class="feature">
+                <h4>Uncompromised Safety</h4>
+                <p>Advanced safety systems, including multiple airbags and ABS, offer supreme confidence on every journey.</p>
+            </div>
+        </section>
+
+        <h2 class="gallery-heading" id="gallery">Gallery</h2>
+        <section class="gallery" aria-label="Magnite Gallery">
+            <div class="card">
+                <img src="images/2..jpg" alt="Magnite Kuro Edition" />
+                <h5>Magnite Kuro Edition</h5>
+                <p>A statement in sophistication with exclusive black styling and an assertive look.</p>
+            </div>
+            <div class="card">
+                <img src="images/33333.jpg" alt="Sporty Profile" />
+                <h5>Dynamic Silhouette</h5>
+                <p>The sleek, sporty profile with striking alloys and a floating roofline.</p>
+            </div>
+            <div class="card">
+                <img src="images/11111.jpg" alt="Signature Lighting" />
+                <h5>Signature LED Lighting</h5>
+                <p>Brilliant LED headlights and L-shaped daytime running lights for unmistakable style.</p>
+            </div>
+            <div class="card">
+                <img src="images/7.jpg" alt="Kuro hero" />
+                <h5>Commanding Presence</h5>
+                <p>Engineered for the urban adventure, its bold stance is ready for any terrain.</p>
+            </div>
+        </section>
+
+        <section id="book">
+            <div class="book-card">
+                <div class="left">
+                    <h3>Experience the Magnite Yourself</h3>
+                    <p>Request a test drive at your convenience. Fill out the form below and a representative will contact you shortly to confirm.</p>
+                    <div class="form-group">
+                        <input id="name" type="text" placeholder="Full Name" />
+                        <input id="phone" type="tel" placeholder="Phone or Email" />
+                        <button class="btn" onclick="requestDemo()">Request</button>
+                    </div>
+                </div>
+                <div>
+                    <img src="images/9.png" alt="Magnite preview" />
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <div class="custom-chat-container" onclick="toggleChat()">
+        <span class="chat-label">Kuro: Ask Me Anything About Nissan Magnite.</span>
+        <button class="expand-btn" id="chatButton">EXPAND</button>
+    </div>
+
+    <footer>
+        <p>© 2025 Nissan India. All rights reserved.</p>
+        <p>Data shown is illustrative. Please visit an authorized showroom for official specifications and pricing.</p>
+    </footer>
+
+    <script>
+    // Watson Assistant script, hidden by default.
+    window.watsonAssistantChatOptions = {
+        integrationID: "522a7bef-3cd5-45a4-8c34-b6ab77f79034",
+        region: "us-south",
+        serviceInstanceID: "bb607103-37b4-415e-bbdc-ffe0137e1ae7",
+        onLoad: async (instance) => {
+            await instance.render();
+            window.watsonAssistantChatInstance = instance; // Store the instance globally
+            instance.hideWindow(); // Initially hide the chat window
+        }
+    };
+    setTimeout(function(){
+        const t=document.createElement('script');
+        t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+        document.head.appendChild(t);
+    }, 500);
+
+    // Dynamic banner functionality
+    const banners = document.querySelectorAll('.full-banner');
+    let currentBanner = 0;
+
+    function showNextBanner() {
+        banners[currentBanner].classList.remove('active');
+        currentBanner = (currentBanner + 1) % banners.length;
+        banners[currentBanner].classList.add('active');
+    }
+
+    banners[currentBanner].classList.add('active');
+    setInterval(showNextBanner, 5000);
+
+    // Chatbot expand/collapse functionality with a retry mechanism
+    const chatButton = document.getElementById('chatButton');
+    let isChatOpen = false;
+    let retryCount = 0;
+    const maxRetries = 10;
+    const retryDelay = 200; // milliseconds
+
+    function toggleChat() {
+        try {
+            if (window.watsonAssistantChatInstance) {
+                if (isChatOpen) {
+                    window.watsonAssistantChatInstance.closeWindow();
+                    chatButton.textContent = "EXPAND";
+                } else {
+                    window.watsonAssistantChatInstance.openWindow();
+                    chatButton.textContent = "COLLAPSE";
+                }
+                isChatOpen = !isChatOpen;
+                retryCount = 0; // Reset retry counter on success
+            } else if (retryCount < maxRetries) {
+                // If the chatbot isn't ready yet, try again after a short delay
+                retryCount++;
+                setTimeout(toggleChat, retryDelay);
+            } else {
+                console.error('Chatbot instance is not available after multiple retries.');
+            }
+        } catch(e) {
+            console.error('Error toggling chat:', e);
+        }
+    }
+
+    // Demo function for test drive request
+    function requestDemo() {
+        const name = document.getElementById('name').value || 'Guest';
+        const contact = document.getElementById('phone').value || 'Not provided';
+        alert(`Thank you, ${name}! Your test drive request has been received. We will be in touch with you at ${contact} to finalize the details.`);
+    }
+</script>
+</body>
+</html>
